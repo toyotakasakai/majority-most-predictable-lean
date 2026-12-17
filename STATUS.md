@@ -10,12 +10,14 @@
 | Proposition 1 | `Proposition1` | 検証済み(`proposition1`、`Paper/Proposition1.lean`)。論文の Step 3 の「隣り合う列」の議論を、先頭から k 票を −1 にした列の帰納法で書いた |
 | Proposition 2 | `Proposition2` | 検証済み(`proposition2`、`Paper/Proposition2.lean` と `Paper/Prop2Comp.lean`)。有限和はカーネルの `decide +kernel` で計算(Prop2 ファイル単体のコンパイル約35秒) |
 | Proposition 3 | `Proposition3_given_BE` | 前提付きで検証済み(`proposition3_given_BE`、`Paper/Proposition3.lean` と `Paper/Prop3Gauss.lean`)。前提はベリー・エシーン(Tyurin arXiv:0912.0726v1 不等式(1)+Thm 7 の特殊化、定数は ∃C)。CLT は Mathlib の特性関数とレヴィの連続性定理 |
+| Corollary 1(命題3(a)の系) | `Corollary3_given_BE` | 前提付きで検証済み(`corollary3_given_BE`、`Paper/Corollary3.lean`)。前提は命題3と同じベリー・エシーン。命題3(a)の上界→0、Φの連続性・Φ(∞)=1・Φ(0)=½ から |
 
 2026-12-17 05:58 UTC: 著者が定理2(a)を含む文を再承認。PASS (4 results)。
 2026-12-17 08:51 UTC: 著者が定理2(b)と前提(局所極限定理)を承認。`./check.sh` は RESULT: PASS (5 results)、second checker: ok。
 2026-12-17 09:25 UTC: 著者が命題1の文を承認。`./check.sh` は RESULT: PASS (6 results)、second checker: ok。未着手: 命題2、命題3。
 2026-12-17 10:00 UTC: 著者が命題2の文を承認。`./check.sh` は RESULT: PASS (7 results)、second checker: ok、全体 42 秒。未着手: 命題3。
 2026-12-17 10:37 UTC: 著者が命題3の文と前提(ベリー・エシーン)を承認。`./check.sh` は RESULT: PASS (8 results)、second checker: ok、全体 1分52秒。
+2026-12-17 16:21 UTC: 著者が系(`Corollary3`)の文を承認。`./check.sh` は RESULT: PASS (9 results)、second checker: ok、全体 1分13秒。
 
 2026-12-17 05:41 UTC: 著者が文を承認し、`./check.sh approve` を実行。`./check.sh` の結果は RESULT: PASS (3 results)、second checker: ok。
 リーン 4.37.0、Mathlib v4.37.0(`lean-toolchain`、`lake-manifest.json`)。前提に置いた定理はなし。
