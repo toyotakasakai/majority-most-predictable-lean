@@ -1,0 +1,39 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs elan and the Lean version in lean-toolchain, downloads the Mathlib cache
+      # (lake exe cache get) and runs lake build.
+      - uses: leanprover/lean-action@v1
+
+      - name: Quick check (statements and axioms)
+        run: |
+          lake env lean Verify.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" = 8
+
+      - name: Build the second checker (nanoda) and the exporter (lean4export)
+        run: |
+          mkdir -p "$HOME/tools" "$HOME/bin"
+          cd "$HOME/tools"
+          git clone https://github.com/leanprover/lean4export
+          git -C lean4export checkout 26cd00e9c7aee06dffe313226ada0edafb58a717
+          (cd lean4export && lake build)
+          git clone https://github.com/ammkrn/nanoda_lib
+          git -C nanoda_lib checkout 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+          (cd nanoda_lib && cargo build --release)
+          ln -s "$HOME/tools/lean4export/.lake/build/bin/lean4export" "$HOME/bin/leanexport"
+          ln -s "$HOME/tools/nanoda_lib/target/release/nanoda_bin" "$HOME/bin/nanoda_bin"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Full check
+        run: bash check.sh

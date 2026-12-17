@@ -1,0 +1,9 @@
+# StatementName proofName   (one result per line, without the namespace)
+Theorem1a theorem1a
+Theorem1b theorem1b
+Theorem1_dstar theorem1_dstar
+Theorem2a theorem2a
+Theorem2b_given_LLT theorem2b_given_LLT
+Proposition1 proposition1
+Proposition2 proposition2
+Proposition3_given_BE proposition3_given_BE
