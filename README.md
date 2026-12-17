@@ -114,3 +114,8 @@ reading `Paper/Statements.lean`. The following choices were made.
 | `approved.sha256` | hashes of the approved `Paper/Statements.lean` and `results.txt` |
 | `check.sh` | the full check |
 | `TRANSLATION.md`, `STATUS.md` | working notes on the translation and its review (in Japanese) |
+
+## License
+
+The code is licensed under the Apache License 2.0 (file `LICENSE`).
+Copyright 2026 Toyotaka Sakai.
