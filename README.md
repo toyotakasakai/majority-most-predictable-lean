@@ -1,7 +1,7 @@
 # Lean verification of "Majority Is Most Predictable, But Not Very"
 
-This repository contains a formal verification, in Lean 4 with Mathlib, of all theorems and
-propositions of the paper *Majority Is Most Predictable, But Not Very* (Toyotaka Sakai, 2026).
+This repository contains a formal verification, in Lean 4 with Mathlib, of all theorems,
+propositions and the corollary of the paper *Majority Is Most Predictable, But Not Very* (Toyotaka Sakai, 2026).
 
 | Paper | Lean statement | Lean proof | Status |
 |---|---|---|---|
@@ -13,6 +13,7 @@ propositions of the paper *Majority Is Most Predictable, But Not Very* (Toyotaka
 | Proposition 1 | `Proposition1` | `proposition1` | verified |
 | Proposition 2 | `Proposition2` | `proposition2` | verified |
 | Proposition 3(a), (b) | `Proposition3_given_BE` | `proposition3_given_BE` | verified, assuming the Berry–Esseen inequality |
+| Corollary 1 (limits of the accuracy in Proposition 3(a)) | `Corollary3_given_BE` | `corollary3_given_BE` | verified, assuming the Berry–Esseen inequality |
 
 All statements are in one file, [`Paper/Statements.lean`](Paper/Statements.lean). Each definition
 there names the section of the paper it comes from. The proofs are in the other files of `Paper/`.
@@ -52,7 +53,7 @@ there names the section of the paper it comes from. The proofs are in the other 
 - It rechecks all proofs, and everything they use, with nanoda, a type checker for Lean written
   independently in Rust.
 
-It prints `RESULT: PASS (8 results)` on success. It needs two programs on the `PATH`:
+It prints `RESULT: PASS (9 results)` on success. It needs two programs on the `PATH`:
 
 | Name used by `check.sh` | Source | Commit used |
 |---|---|---|
@@ -72,7 +73,7 @@ check the assumption itself.
   probabilities `a`, `c`, `b`, all positive, and mean `0`, and for every integer `j`,
   `√(a+b) · √m · ℙ(S_m = j) → 1/√(2π)` as `m → ∞`. Source: R. Durrett, *Probability: Theory and
   Examples*, 5th ed. (version of January 11, 2019), Theorem 3.5.3.
-- `BerryEsseen` (used for Proposition 3): there is a constant `C` such that, for independent
+- `BerryEsseen` (used for Proposition 3 and Corollary 1): there is a constant `C` such that, for independent
   `K ~ Bin(a, p)` and `L ~ Bin(b, p)` with `a + b > 0` and `0 < p < 1`, and for all real `z`,
   `|ℙ(K − L ≤ z) − Φ((z − (a−b)p)/σ)| ≤ C · (a+b) p(1−p) ((1−p)² + p²) / σ³`,
   where `σ = √((a+b) p (1−p))`. Source: I. Tyurin, *New estimates of the convergence rate in the
@@ -102,6 +103,9 @@ reading `Paper/Statements.lean`. The following choices were made.
 - Limits as odd `n → ∞` are taken along `n = 2m + 1`, `m → ∞`.
 - In Proposition 3, the margin `t` is `|x_1 + ⋯ + x_n|`, `Φ` is the distribution function of
   Mathlib's standard normal distribution, and `μ_n` is the uniform distribution on `{-1,1}^n`.
+- In Corollary 1, the lists `x_n` form a sequence indexed by `m`, with `x_m ∈ {-1,1}^(2m+1)`.
+  The sequence starts at `n = 1`, which does not affect the limits. Case (c) is stated
+  separately although it is case (a) with `c = 0`.
 
 ## Files
 

@@ -18,6 +18,7 @@ example : Theorem2b_given_LLT := theorem2b_given_LLT
 example : Proposition1 := proposition1
 example : Proposition2 := proposition2
 example : Proposition3_given_BE := proposition3_given_BE
+example : Corollary3_given_BE := corollary3_given_BE
 
 #print axioms theorem1a
 #print axioms theorem1b
@@ -27,3 +28,4 @@ example : Proposition3_given_BE := proposition3_given_BE
 #print axioms proposition1
 #print axioms proposition2
 #print axioms proposition3_given_BE
+#print axioms corollary3_given_BE

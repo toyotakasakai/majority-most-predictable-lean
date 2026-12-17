@@ -7,3 +7,4 @@ Theorem2b_given_LLT theorem2b_given_LLT
 Proposition1 proposition1
 Proposition2 proposition2
 Proposition3_given_BE proposition3_given_BE
+Corollary3_given_BE corollary3_given_BE

@@ -218,3 +218,23 @@ X_j = R_j − p(j ≤ a)、X_j = −(R_j − p)(j > a)、R_j は独立なベル�
 3. 命題3(a)の証明のベリー・エシーンの箇所に Tyurin の引用を追加。
 4. 生成AI利用の宣言に「Claude が Lean のコードを書き、著者が各結果の Lean の文を承認した」を追加。
 5. 文献に de Moura & Ullrich (2021)、The mathlib Community (2020)、Tyurin (2009) を追加。
+
+## 論文 .tex の修正(2026-12-17、3回目、著者の依頼)
+修正前の版: `paper_backup/majority_is_most_predictable.before_dictatorship_wording.tex`
+1. 命題1の後半「If one fixed voter decides, that is, $f(x)=x_i$ for some $i$ and all $x$」を「If $f$ is a dictatorship, that is, $f(x)=x_i$ for some voter $i$ and all $x$」に変更。式は同じなので Lean の文は変更なし。iff にしなかった理由: $f(x)=-x_i$ も中立で $V_p=(1+p)/2$ になる。
+2. (同日、4回目、著者の依頼)命題1の文を「Every neutral rule $f$ for $n$ voters satisfies $V_p(f)\leq(1+p)/2$. Equality holds if $f$ is a dictatorship, that is, if $f(x)=x_i$ for some voter $i$ and all $x$.」に変更。「anonymous or not」を削除(「every neutral rule」で足りるため)。数学的内容と Lean の文は変更なし。修正前: `paper_backup/majority_is_most_predictable.before_prop1_rewrite.tex`
+
+- 2026-12-17: 序論と付録C の "a classical theorem of probability" を改め、前提に置いた定理を名指しした(定理2(b): 格子分布の局所極限定理、命題3: 非同分布のベリー・エシーン不等式)。元の版は paper_backup/majority_is_most_predictable.before_assumption_naming.tex。
+
+- 2026-12-17: スライドでの議論を本文に反映(ユーザー依頼)。序論の動機を世論調査・出口調査に変更、景気の例を具体化、第2節の例に「奇数ルール」と 2/3・1/3〜1 の数値を追加、第3節を段落見出しつきで書き直し(分布 μ の定義と独立・非独立の例、ルールの4例、予想 d の解釈、μ を知る/知らない予測者の例、Mossel との関係)、E_p と E_{p,μ} を定義の箇所で和として書き下し、定理1・2の意味と定理2(a) の確率の和による書き下しを追加、結論を読者別に書き直し、付録の範囲のない和(Σ_{k≥0})に範囲を明記、付録Bの「everyone」を「every voter」に。定理・命題の数学的内容は変えていない。元の版は paper_backup/majority_is_most_predictable.before_rewrite_sums.tex。
+
+- 2026-12-17: 第3節に2人の予測者の評価の仕方(平均とマクシミン)をアンダーブレースつきで説明、第4節の Mossel との比較を詳しくした(分布の仮定は弱い、有限 n で厳密、V_p(f) は新しい、ルールの範囲は狭い、どちらも事前の偏りなしを要する)。'knows nothing about' を 'has no belief about' に統一。元の版は paper_backup/majority_is_most_predictable.before_maxmin_mossel.tex。
+
+- 2026-12-17: 定理2(a) の式の説明を3段階に書き直した(d* のワーストケースは1票差、d* より良い予想はない、脇に置いた1票の計算)。元の版は paper_backup/majority_is_most_predictable.before_thm2_explain.tex。
+
+## 命題3(a)の系(2026-12-17、著者の依頼)
+- 論文: 命題3の直後に Corollary 1(cor:margin)を追加。p を固定し、奇数 n ごとの票の組 x_n の票差 t_n について、(a) t_n/√n→c なら正答率→Φ(c√(p/(1−p)))、(b) t_n/√n→∞ なら→1、(c) t_n/√n→0 なら→½。証明は付録の命題3(a)の証明の直後。元の版は paper_backup/majority_is_most_predictable.before_corollary.tex。
+- Lean: `Corollary3`、検証する文は `Corollary3_given_BE : BerryEsseen → Corollary3`。
+- 読み方: 列は m∈ℕ で添字づけ、x_m ∈ Votes(2m+1)。m=0(n=1)も含むが極限には影響しない。c は任意の実数(c<0 なら仮定が成り立たず空)。(c) は (a) の c=0 と同じだが論文に合わせて別に書いた。
+- 訳し戻し(別のエージェント、コメントなしのコードから): 上の読み方と一致。2026-12-17 16:21 UTC に著者が承認。
+- 2026-12-17: 序論と付録C に系(Corollary 1)の検証を追記(前提はベリー・エシーン)。
