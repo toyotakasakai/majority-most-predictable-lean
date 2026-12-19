@@ -19,7 +19,7 @@ jobs:
       - name: Quick check (statements and axioms)
         run: |
           lake env lean Verify.lean | tee axioms.txt
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" = 8
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" = 9
 
       - name: Build the second checker (nanoda) and the exporter (lean4export)
         run: |

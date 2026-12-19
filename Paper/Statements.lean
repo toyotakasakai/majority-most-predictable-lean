@@ -245,6 +245,24 @@ def BerryEsseen : Prop :=
 /-- Proposition 3, assuming the Berry–Esseen inequality (as the paper's proof does). -/
 def Proposition3_given_BE : Prop := BerryEsseen → Proposition3a ∧ Proposition3b
 
+/-- Corollary to Proposition 3(a). Fix `0 < p < 1`. For each odd `n = 2m+1` take a list `x_n`
+of `n` votes, and write `r_n = |x_1 + ⋯ + x_n| / √n` for its margin divided by `√n` and `A_n` for
+the accuracy of `d*` under `M_n` at `x_n`. As `n → ∞`:
+(i) if `r_n → c`, then `A_n → Φ(c √(p/(1-p)))`;
+(ii) if `r_n → ∞`, then `A_n → 1`;
+(iii) if `r_n → 0`, then `A_n → ½`. -/
+def Corollary3 : Prop :=
+  ∀ (p : ℝ), 0 < p → p < 1 → ∀ x : (m : ℕ) → Votes (2 * m + 1),
+    let r : ℕ → ℝ := fun m => |(sumV (x m) : ℝ)| / Real.sqrt ((2 * m + 1 : ℕ) : ℝ)
+    let A : ℕ → ℝ := fun m => accuracy p (majority (2 * m + 1)) sampleMajority (x m)
+    (∀ c : ℝ, Filter.Tendsto r Filter.atTop (nhds c) →
+        Filter.Tendsto A Filter.atTop (nhds (Phi (c * Real.sqrt (p / (1 - p)))))) ∧
+    (Filter.Tendsto r Filter.atTop Filter.atTop → Filter.Tendsto A Filter.atTop (nhds 1)) ∧
+    (Filter.Tendsto r Filter.atTop (nhds 0) → Filter.Tendsto A Filter.atTop (nhds (1 / 2)))
+
+/-- Corollary to Proposition 3(a), assuming the Berry–Esseen inequality. -/
+def Corollary3_given_BE : Prop := BerryEsseen → Corollary3
+
 end
 
 end Paper
