@@ -1,7 +1,7 @@
-# Lean verification of "Majority Is Most Predictable, But Not Very"
+# Lean verification of "Voting Rules and the Predictability of the Winner from a Sample of Votes"
 
 This repository contains a formal verification, in Lean 4 with Mathlib, of all theorems,
-propositions and the corollary of the paper *Majority Is Most Predictable, But Not Very* (Toyotaka Sakai, 2026).
+propositions and the corollary of the paper *Voting Rules and the Predictability of the Winner from a Sample of Votes* (Toyotaka Sakai, 2026).
 
 | Paper | Lean statement | Lean proof | Status |
 |---|---|---|---|
